@@ -21,6 +21,4 @@ Scripts used for clinical validation and generating manuscript visualizations:
 - `External_validation_set.py`: Evaluates model robustness and generalizability on an independent cohort.
 
 ## 🛠️ Requirements
-The project is implemented in Python. To install the necessary dependencies:
-```bash
-pip install numpy pandas scipy scikit-learn librosa torch clip
+pip install -r requirements.txt
