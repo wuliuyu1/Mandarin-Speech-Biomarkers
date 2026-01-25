@@ -1,24 +1,26 @@
 # Multimodal Speech Digital Biomarkers for Early Detection of Alzheimer's Disease
 
-本仓库包含了论文 **"Multimodal Speech Digital Biomarkers for Early Detection of Alzheimer's Disease"** 的核心实现代码。本项目建立了一个系统化的数字语音表型框架，通过集成声学特征与基于 CLIP 架构的语义分析，实现对阿尔茨海默病 spectrum 的早期识别。
+This repository contains the official implementation for the paper: **"Multimodal Speech Digital Biomarkers for Early Detection of Alzheimer's Disease"**. 
 
-## 📂 代码结构说明
+This study establishes a systematic digital speech phenotyping framework that integrates 238 acoustic/linguistic features with novel cross-modal semantic anchoring quantified via Contrastive Language-Image Pretraining (CLIP) architectures.
 
-### 1. 特征提取 (Feature Extraction)
-这部分代码负责从原始语音中提取多维度的生物标志物：
-- `acoustic_feature_extractor.py`: 提取声学特征（时长、停顿、韵律等）。
-- `CLIP_score.py`: 计算语音文本与图像之间的跨模态语义映射得分。
-- `Feature Selection Semantics.py`: 对提取的语义特征进行关键特征筛选。
+## 📂 Repository Structure
 
-### 2. 统计学分析 (Statistical Analysis)
-用于验证特征的临床显著性并生成论文插图数据：
-- `For Picture P value.py`: 计算各组间特征的显著性差异（P值分析）。
-- `For Picture Simple linear regression.py`: 执行简单线性回归，分析特征与认知得分的相关性。
+### 1. Feature Extraction
+Core scripts for extracting multidimensional biomarkers from raw speech data:
+- `acoustic_feature_extractor.py`: Extracts acoustic parameters including prosody, rhythmic features, and temporal disfluency.
+- `CLIP_score.py`: Quantifies cross-modal semantic mapping between speech transcripts and visual anchors.
+- `Feature_Selection_Semantics.py`: Performs dimensionality reduction and identifies key semantic features for clinical classification.
 
-### 3. 机器学习与验证 (Machine Learning)
-- `External validation set.py`: 在独立验证集上评估模型的鲁棒性与泛化能力。
+### 2. Statistical Analysis
+Scripts used for clinical validation and generating manuscript visualizations:
+- `For_Picture_P_value.py`: Statistical testing for significant differences across the Alzheimer's disease spectrum (HC, MCI, AD).
+- `For_Picture_Simple_linear_regression.py`: Analyzes the correlation between digital biomarkers and standardized cognitive scores (e.g., MMSE, MoCA).
 
-## 🛠️ 环境准备
-项目基于 Python 开发，建议环境如下：
+### 3. Machine Learning & Validation
+- `External_validation_set.py`: Evaluates model robustness and generalizability on an independent cohort.
+
+## 🛠️ Requirements
+The project is implemented in Python. To install the necessary dependencies:
 ```bash
 pip install numpy pandas scipy scikit-learn librosa torch clip
